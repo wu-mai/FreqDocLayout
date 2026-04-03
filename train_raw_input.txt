@@ -1,0 +1,92 @@
+CUDA_VISIBLE_DEVICES=4,6 \
+python train.py \
+  --data /data/raid5/layout_data/docsynth300k/docsynth300k \
+  --model m-doclayout \
+  --epoch 500 \
+  --image-size 1600 \
+  --batch-size 128 \
+  --project public_dataset/docsynth300k \
+  --workers 1 \
+  --save-period 1 \
+  --optimizer SGD \
+  --lr0 0.02 \
+  --device 0,1 \
+  --pretrain /home/zhaowenkai/DocLayout-YOLO-main/raw_yolo_checkpoints/last_checkpoint.pt \
+  --resume \
+  --val 1 \
+  --val-period 50 \
+  --plot 1
+
+
+CUDA_VISIBLE_DEVICES=4,6 \
+python train.py \
+  --data /data/raid5/layout_data/docsynth300k/docsynth300k \
+  --model m-doclayout \
+  --epoch 500 \
+  --image-size 1600 \
+  --batch-size 128 \
+  --project public_dataset/docsynth300k \
+  --workers 1 \
+  --save-period 1 \
+  --optimizer SGD \
+  --lr0 0.02 \
+  --device 0,1 \
+  --val 1 \
+  --val-period 1 \
+  --plot 1 \
+  --amp 0
+
+
+CUDA_VISIBLE_DEVICES=4 \
+python train.py \
+  --data /data/raid5/layout_data/docsynth300k/docsynth300k \
+  --model m-doclayout \
+  --epoch 500 \
+  --image-size 1024 \
+  --batch-size 8 \
+  --project public_dataset/docsynth300k \
+  --workers 1 \
+  --save-period 1 \
+  --optimizer SGD \
+  --lr0 0.02 \
+  --device 7 \
+  --val 1 \
+  --val-period 1 \
+  --plot 1 \
+  --amp 1
+
+
+python train.py \
+  --data /data/raid5/layout_data/docsynth300k/docsynth300k \
+  --model m-doclayout \
+  --epoch 500 \
+  --image-size 1024 \
+  --batch-size 8 \
+  --project /home/zhaowenkai/Improve-DocLayout-YOLO/FDConv_MALA_Results \
+  --workers 1 \
+  --save-period 10 \
+  --optimizer SGD \
+  --lr0 0.02 \
+  --device 7 \
+  --val 1 \
+  --val-period 1 \
+  --plot 1 \
+  --amp 1
+
+
+python train.py \
+  --data /data/raid5/layout_data/docsynth300k/docsynth300k \
+  --model m-doclayout \
+  --epoch 500 \
+  --image-size 1024 \
+  --batch-size 8 \
+  --project /home/zhaowenkai/DocLayout-YOLO/Results \
+  --workers 1 \
+  --save-period 10 \
+  --optimizer SGD \
+  --lr0 0.02 \
+  --device 5 \
+  --val 1 \
+  --val-period 1 \
+  --plot 1 \
+  --amp 1
